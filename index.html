@@ -170,3 +170,4 @@ theme();draw();
 (async()=>{try{const u=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),8000))]);if(!u)return;const d=u.doc('gh/state');let first=true;
 d.onSnapshot(sn=>{if(sn.exists){const j=sn.data().j;if(j===ser()||j===last){doc=d;first=false;return}try{const n=JSON.parse(j);n.set=S.set;S=n;last=j;localStorage.setItem('gh1',JSON.stringify(S))}catch(e){}if(applyImp()){doc=d;save()}if(!document.querySelector('.ov'))draw()}else if(first){last=ser();d.set({j:last}).catch(()=>{})}first=false;doc=d},()=>{})}catch(e){}})();
 </script></body></html>
+
